@@ -1,0 +1,71 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero fade-in">
+  <h2>Professional Tools & Demos</h2>
+  <p>Showcase your latest tools, demos, and projects with a clean, professional design that attracts attention and keeps users engaged.</p>
+  <a href="#" class="cta-btn">Explore Tools</a>
+</section>
+
+<section class="carousel fade-in">
+  {% assign featured = site.posts | where: "featured", true %}
+  {% for post in featured %}
+  <div class="carousel-item">
+    {% if post.labels %}
+      {% for label in post.labels %}
+      <div class="label">{{ label }}</div>
+      {% endfor %}
+    {% endif %}
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.description }}</p>
+    <a href="{{ post.url }}">Read More →</a>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="posts fade-in">
+  {% for post in site.posts %}
+  <div class="post-card">
+    {% if post.labels %}
+      {% for label in post.labels %}
+      <div class="label">{{ label }}</div>
+      {% endfor %}
+    {% endif %}
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.description }}</p>
+    <a href="{{ post.url }}">Read More →</a>
+  </div>
+  {% endfor %}
+</section>
+
+{% for post in site.posts %}
+  {% if post.case_study %}
+<section class="case-study fade-in">
+  <div class="case-image"><img src="{{ post.image }}" alt="{{ post.title }}"></div>
+  <div class="case-text">
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.description }}</p>
+  </div>
+</section>
+  {% endif %}
+{% endfor %}
+
+<section class="testimonials fade-in">
+  {% for t in site.data.testimonials %}
+  <div class="testimonial-card">
+    <p>"{{ t.text }}"</p>
+    <span>- {{ t.author }}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="faq fade-in">
+  {% for f in site.data.faq %}
+  <div class="faq-item">
+    <h4>{{ f.question }}</h4>
+    <p>{{ f.answer }}</p>
+  </div>
+  {% endfor %}
+</section>
